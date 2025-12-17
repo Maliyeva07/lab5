@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block title %}Taglər{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h1>Bütün Taglər</h1>
+    
+    <ul>
+        {% for tag in tags %}
+        <li>
+            <strong>{{ tag.name }}</strong> - {{ tag.created_at|date:"d M Y" }}
+        </li>
+        {% empty %}
+        <li>Heç bir tag tapılmadı.</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}
